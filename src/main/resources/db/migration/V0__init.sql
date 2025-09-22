@@ -1,0 +1,29 @@
+CREATE TABLE client (
+  client_id INT NOT NULL PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  location VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE oder (
+  article_number INT NOT NULL PRIMARY KEY,
+  client_id INT NOT NULL,
+  created_at TIMESTAMP NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES client (client_id)
+);
+
+INSERT INTO client VALUES (1427, 'Schmidt', 'Berlin');
+INSERT INTO client VALUES (1377, 'Schulz', 'Hamburg');
+INSERT INTO client VALUES (1212, 'Peters', 'Hamburg');
+INSERT INTO client VALUES (1431, 'Mueller', 'Muenchen');
+INSERT INTO client VALUES (1118, 'Becker', 'Passau');
+
+
+INSERT INTO oder VALUES (282, 1427, '2024-01-17');
+INSERT INTO oder VALUES (311, 1212, '2024-01-19');
+INSERT INTO oder VALUES (106, 1431, '2024-01-19');
+INSERT INTO oder VALUES (378, 1377, '2024-01-30');
+INSERT INTO oder VALUES (418, 1118, '2024-02-03');
+INSERT INTO oder VALUES (483, 1118, '2024-02-03');
+INSERT INTO oder VALUES (118, 1118, '2024-02-03');
+INSERT INTO oder VALUES (412, 1427, '2024-02-03');
+INSERT INTO oder VALUES (218, 1212, '2024-02-03');

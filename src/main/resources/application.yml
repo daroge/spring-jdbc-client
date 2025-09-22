@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: jdbc-demo
+  datasource:
+    username: user
+    password: user
+    url: jdbc:postgresql://localhost:5432/postgres
+    driver-class-name: org.postgresql.Driver
